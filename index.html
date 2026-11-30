@@ -76,7 +76,7 @@ tr:hover td{background:#1a2420;}
 <div class="eyebrow">Refinería del Centro · iFlow BI</div>
 <h1>Reporte de Gestión iFlow</h1>
 </div>
-<div class="meta">Cumplimiento: semana 19/11 al 25/11<br>Stock / Vida útil: corte 26/11/2026 07:40</div>
+<div class="meta">Cumplimiento: semana 21/11 al 27/11<br>Stock / Vida útil: corte 30/11/2026 07:40</div>
 </div>
 
 <nav class="tabs">
@@ -212,7 +212,7 @@ document.head.appendChild(s1);
 /* Nombre y corte del mes en curso — únicas 2 variables a tocar cada corrida para los títulos dinámicos
 (reemplaza el esquema anterior de 3 strings hardcodeados por separado). */
 var MES_ACTUAL_LABEL = "noviembre 2026";
-var MES_ACTUAL_CORTE = "25/11";
+var MES_ACTUAL_CORTE = "29/11";
 /* WEEK_RANGE_LABEL/DAILY/WEEK_TOTALS quedaron DEPRECADOS (30/09/2026, a pedido del usuario: selector
 para elegir semana). Ahora la vista "Semana" se deriva 100% de MONTH_DAILY + MONTHLY_HISTORY vía
 getAllWeeks() más abajo (ventanas móviles de 7 días calendario terminando en el día más reciente
@@ -357,21 +357,20 @@ la lista) — snapshot congelado, sin drift posible entre las dos lecturas del d
 STOCK_LOTS/BUCKETS/PRODUCT_MIN/SOON/PRODUCTS/SECTORS/STOCK_DETALLE/STOCK_HISTORY se reutilizaron sin
 re-censar. Sin fallas de login ni de publicación esta corrida. */
 var MONTH_TOTALS = {
-pedidos:201, kgPedidos:244644.77, kgDespachados:223132.82, kgEntregados:207409.44, kgDevueltos:17846,
-pctDistrib:92.95, otif:61.69,
+pedidos:209, kgPedidos:256996.77, kgDespachados:240315.72, kgEntregados:220506.34, kgDevueltos:18281,
+pctDistrib:91.76, otif:65.55,
 motivos:[
-{motivo:"No Pedido Total", kg:4193, pctPeso:23.49},
-{motivo:"Sin Turno Total", kg:3955, pctPeso:22.16},
-{motivo:"Pedido Cancelado Total", kg:3847, pctPeso:21.56},
-{motivo:"Orden De Compra Cerrada Total", kg:2500, pctPeso:14.01},
-{motivo:"Exceso Demora Total", kg:1712, pctPeso:9.59},
-{motivo:"Dirección Errónea Total", kg:810, pctPeso:4.54},
-{motivo:"Sin Cargar Parcial", kg:252, pctPeso:1.41},
-{motivo:"Mal Facturado Parcial", kg:220, pctPeso:1.23},
-{motivo:"No Pedido Parcial", kg:175, pctPeso:0.98},
-{motivo:"Fecha Corta Parcial", kg:130, pctPeso:0.73},
-{motivo:"Inversión Parcial", kg:37, pctPeso:0.21},
-{motivo:"Sin Especificar Total", kg:15, pctPeso:0.08}
+{motivo:"No Pedido Total", kg:4193, pctPeso:22.94},
+{motivo:"Sin Turno Total", kg:3955, pctPeso:21.63},
+{motivo:"Pedido Cancelado Total", kg:3847, pctPeso:21.04},
+{motivo:"Orden De Compra Cerrada Total", kg:2500, pctPeso:13.68},
+{motivo:"Exceso Demora Total", kg:1712, pctPeso:9.36},
+{motivo:"Dirección Errónea Total", kg:810, pctPeso:4.43},
+{motivo:"Fecha Corta Parcial", kg:580, pctPeso:3.17},
+{motivo:"Sin Cargar Parcial", kg:252, pctPeso:1.38},
+{motivo:"Mal Facturado Parcial", kg:220, pctPeso:1.2},
+{motivo:"No Pedido Parcial", kg:175, pctPeso:0.96},
+{motivo:"Inversión Parcial", kg:37, pctPeso:0.2}
 ]
 };
 var MONTH_DAILY = [
@@ -384,12 +383,14 @@ var MONTH_DAILY = [
 {fecha:"12/11",pedidos:17,kgPedidos:17159.35,kgDespachados:16873.35,kgEntregados:13903.35,pctDistrib:82.4,otif:70.59,motivos:[{motivo:"No Pedido Total",kg:2970,pctPeso:100.0}]},
 {fecha:"13/11",pedidos:18,kgPedidos:25096.1,kgDespachados:25084.1,kgEntregados:24864.1,pctDistrib:99.12,otif:77.78,motivos:[{motivo:"Mal Facturado Parcial",kg:220,pctPeso:100.0}]},
 {fecha:"16/11",pedidos:10,kgPedidos:5330.7,kgDespachados:5300.7,kgEntregados:5046.7,pctDistrib:95.21,otif:70.0,motivos:[{motivo:"Inversión Parcial",kg:21,pctPeso:8.27},{motivo:"No Pedido Total",kg:233,pctPeso:91.73}]},
-{fecha:"17/11",pedidos:29,kgPedidos:33295.18,kgDespachados:29372.28,kgEntregados:27668.28,pctDistrib:94.2,otif:41.38,motivos:[{motivo:"No Pedido Parcial",kg:84,pctPeso:4.93},{motivo:"Orden De Compra Cerrada Total",kg:1620,pctPeso:95.07}]},
+{fecha:"17/11",pedidos:29,kgPedidos:33295.18,kgDespachados:33165.18,kgEntregados:31461.18,pctDistrib:94.86,otif:51.72,motivos:[{motivo:"No Pedido Parcial",kg:84,pctPeso:4.93},{motivo:"Orden De Compra Cerrada Total",kg:1620,pctPeso:95.07}]},
 {fecha:"18/11",pedidos:16,kgPedidos:9020.8,kgDespachados:7724.8,kgEntregados:7724.8,pctDistrib:100.0,otif:37.5,motivos:[]},
-{fecha:"19/11",pedidos:12,kgPedidos:6125.6,kgDespachados:6110.6,kgEntregados:5300.6,pctDistrib:86.74,otif:75.0,motivos:[{motivo:"Dirección Errónea Total",kg:810,pctPeso:98.18},{motivo:"Sin Especificar Total",kg:15,pctPeso:1.82}]},
+{fecha:"19/11",pedidos:12,kgPedidos:6125.6,kgDespachados:6125.6,kgEntregados:5315.6,pctDistrib:86.78,otif:75.0,motivos:[{motivo:"Dirección Errónea Total",kg:810,pctPeso:100.0}]},
 {fecha:"20/11",pedidos:14,kgPedidos:12805.14,kgDespachados:12781.14,kgEntregados:11779.76,pctDistrib:92.17,otif:85.71,motivos:[{motivo:"No Pedido Parcial",kg:11,pctPeso:1.1},{motivo:"No Pedido Total",kg:990,pctPeso:98.9}]},
-{fecha:"24/11",pedidos:17,kgPedidos:15628.0,kgDespachados:15556.0,kgEntregados:13385.0,pctDistrib:86.04,otif:64.71,motivos:[{motivo:"Orden De Compra Cerrada Total",kg:880,pctPeso:100.0}]},
-{fecha:"25/11",pedidos:8,kgPedidos:3876.0,kgDespachados:2268.0,kgEntregados:0.0,pctDistrib:0.0,otif:0.0,motivos:[]}
+{fecha:"24/11",pedidos:17,kgPedidos:15628.0,kgDespachados:15556.0,kgEntregados:14068.0,pctDistrib:90.43,otif:76.47,motivos:[{motivo:"Orden De Compra Cerrada Total",kg:880,pctPeso:100.0}]},
+{fecha:"25/11",pedidos:8,kgPedidos:3876.0,kgDespachados:3758.0,kgEntregados:3758.0,pctDistrib:100.0,otif:50.0,motivos:[]},
+{fecha:"26/11",pedidos:6,kgPedidos:5585.0,kgDespachados:5298.0,kgEntregados:4848.0,pctDistrib:91.51,otif:66.67,motivos:[{motivo:"Fecha Corta Parcial",kg:450,pctPeso:100.0}]},
+{fecha:"27/11",pedidos:2,kgPedidos:6767.0,kgDespachados:6587.0,kgEntregados:0.0,pctDistrib:0.0,otif:0.0,motivos:[]}
 ];
 /* Histórico de meses YA CERRADOS. Shape por entrada: {mes:"2026-09", mesLabel:"Septiembre 2026",
 totals:{...shape de MONTH_TOTALS...}, daily:[...shape de MONTH_DAILY...]} */
