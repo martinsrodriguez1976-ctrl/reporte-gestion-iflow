@@ -188,7 +188,7 @@ tr:hover td{background:#1a2420;}
 
 <div class="foot">
 <span>Refinería del Centro · iFlow BI · Dossier Performance / Dashboard Stock (MicroStrategy)</span>
-<span>Reporte unificado generado 30/11/2026</span>
+<span>Reporte unificado generado 01/12/2026</span>
 </div>
 </div>
 
@@ -212,7 +212,7 @@ document.head.appendChild(s1);
 /* Nombre y corte del mes en curso — únicas 2 variables a tocar cada corrida para los títulos dinámicos
 (reemplaza el esquema anterior de 3 strings hardcodeados por separado). */
 var MES_ACTUAL_LABEL = "noviembre 2026";
-var MES_ACTUAL_CORTE = "29/11";
+var MES_ACTUAL_CORTE = "30/11";
 /* WEEK_RANGE_LABEL/DAILY/WEEK_TOTALS quedaron DEPRECADOS (30/09/2026, a pedido del usuario: selector
 para elegir semana). Ahora la vista "Semana" se deriva 100% de MONTH_DAILY + MONTHLY_HISTORY vía
 getAllWeeks() más abajo (ventanas móviles de 7 días calendario terminando en el día más reciente
@@ -356,23 +356,7 @@ entrega, no devolución). Stock/Vida útil: Dashboard Stock mostró el mismo cor
 la lista) — snapshot congelado, sin drift posible entre las dos lecturas del día, así que STATUS/
 STOCK_LOTS/BUCKETS/PRODUCT_MIN/SOON/PRODUCTS/SECTORS/STOCK_DETALLE/STOCK_HISTORY se reutilizaron sin
 re-censar. Sin fallas de login ni de publicación esta corrida. */
-var MONTH_TOTALS = {
-pedidos:209, kgPedidos:256996.77, kgDespachados:240315.72, kgEntregados:220506.34, kgDevueltos:18281,
-pctDistrib:91.76, otif:65.55,
-motivos:[
-{motivo:"No Pedido Total", kg:4193, pctPeso:22.94},
-{motivo:"Sin Turno Total", kg:3955, pctPeso:21.63},
-{motivo:"Pedido Cancelado Total", kg:3847, pctPeso:21.04},
-{motivo:"Orden De Compra Cerrada Total", kg:2500, pctPeso:13.68},
-{motivo:"Exceso Demora Total", kg:1712, pctPeso:9.36},
-{motivo:"Dirección Errónea Total", kg:810, pctPeso:4.43},
-{motivo:"Fecha Corta Parcial", kg:580, pctPeso:3.17},
-{motivo:"Sin Cargar Parcial", kg:252, pctPeso:1.38},
-{motivo:"Mal Facturado Parcial", kg:220, pctPeso:1.2},
-{motivo:"No Pedido Parcial", kg:175, pctPeso:0.96},
-{motivo:"Inversión Parcial", kg:37, pctPeso:0.2}
-]
-};
+var MONTH_TOTALS = {"pedidos":214,"kgPedidos":258289.77,"kgDespachados":241353.72,"kgEntregados":220983.34,"kgDevueltos":24868,"pctDistrib":91.56,"otif":64.49,"motivos":[{"motivo":"No Pedido Total","kg":10415,"pctPeso":41.88},{"motivo":"Sin Turno Total","kg":3955,"pctPeso":15.9},{"motivo":"Pedido Cancelado Total","kg":3847,"pctPeso":15.47},{"motivo":"Orden De Compra Cerrada Total","kg":2500,"pctPeso":10.05},{"motivo":"Exceso Demora Total","kg":1712,"pctPeso":6.88},{"motivo":"Dirección Errónea Total","kg":810,"pctPeso":3.26},{"motivo":"Fecha Corta Parcial","kg":580,"pctPeso":2.33},{"motivo":"Cerrado / Ausente Total","kg":365,"pctPeso":1.47},{"motivo":"Sin Cargar Parcial","kg":252,"pctPeso":1.01},{"motivo":"Mal Facturado Parcial","kg":220,"pctPeso":0.88},{"motivo":"No Pedido Parcial","kg":175,"pctPeso":0.7},{"motivo":"Inversión Parcial","kg":37,"pctPeso":0.15}]};
 var MONTH_DAILY = [
 {fecha:"02/11",pedidos:12,kgPedidos:21290.1,kgDespachados:9673.05,kgEntregados:9587.05,pctDistrib:99.11,otif:41.67,motivos:[{motivo:"Fecha Corta Parcial",kg:86,pctPeso:2.13},{motivo:"Sin Turno Total",kg:3955,pctPeso:97.87}]},
 {fecha:"03/11",pedidos:15,kgPedidos:31145.11,kgDespachados:29075.11,kgEntregados:29059.11,pctDistrib:99.94,otif:60.0,motivos:[{motivo:"Exceso Demora Total",kg:1712,pctPeso:99.07},{motivo:"Inversión Parcial",kg:16,pctPeso:0.93}]},
@@ -384,13 +368,14 @@ var MONTH_DAILY = [
 {fecha:"13/11",pedidos:18,kgPedidos:25096.1,kgDespachados:25084.1,kgEntregados:24864.1,pctDistrib:99.12,otif:77.78,motivos:[{motivo:"Mal Facturado Parcial",kg:220,pctPeso:100.0}]},
 {fecha:"16/11",pedidos:10,kgPedidos:5330.7,kgDespachados:5300.7,kgEntregados:5046.7,pctDistrib:95.21,otif:70.0,motivos:[{motivo:"Inversión Parcial",kg:21,pctPeso:8.27},{motivo:"No Pedido Total",kg:233,pctPeso:91.73}]},
 {fecha:"17/11",pedidos:29,kgPedidos:33295.18,kgDespachados:33165.18,kgEntregados:31461.18,pctDistrib:94.86,otif:51.72,motivos:[{motivo:"No Pedido Parcial",kg:84,pctPeso:4.93},{motivo:"Orden De Compra Cerrada Total",kg:1620,pctPeso:95.07}]},
-{fecha:"18/11",pedidos:16,kgPedidos:9020.8,kgDespachados:7724.8,kgEntregados:7724.8,pctDistrib:100.0,otif:37.5,motivos:[]},
+{fecha:"18/11",pedidos:16,kgPedidos:9020.8,kgDespachados:7487.8,kgEntregados:7487.8,pctDistrib:100.0,otif:37.5,motivos:[]},
 {fecha:"19/11",pedidos:12,kgPedidos:6125.6,kgDespachados:6125.6,kgEntregados:5315.6,pctDistrib:86.78,otif:75.0,motivos:[{motivo:"Dirección Errónea Total",kg:810,pctPeso:100.0}]},
 {fecha:"20/11",pedidos:14,kgPedidos:12805.14,kgDespachados:12781.14,kgEntregados:11779.76,pctDistrib:92.17,otif:85.71,motivos:[{motivo:"No Pedido Parcial",kg:11,pctPeso:1.1},{motivo:"No Pedido Total",kg:990,pctPeso:98.9}]},
 {fecha:"24/11",pedidos:17,kgPedidos:15628.0,kgDespachados:15556.0,kgEntregados:14068.0,pctDistrib:90.43,otif:76.47,motivos:[{motivo:"Orden De Compra Cerrada Total",kg:880,pctPeso:100.0}]},
 {fecha:"25/11",pedidos:8,kgPedidos:3876.0,kgDespachados:3758.0,kgEntregados:3758.0,pctDistrib:100.0,otif:50.0,motivos:[]},
 {fecha:"26/11",pedidos:6,kgPedidos:5585.0,kgDespachados:5298.0,kgEntregados:4848.0,pctDistrib:91.51,otif:66.67,motivos:[{motivo:"Fecha Corta Parcial",kg:450,pctPeso:100.0}]},
-{fecha:"27/11",pedidos:2,kgPedidos:6767.0,kgDespachados:6587.0,kgEntregados:0.0,pctDistrib:0.0,otif:0.0,motivos:[]}
+{fecha:"27/11",pedidos:2,kgPedidos:6767.0,kgDespachados:6587.0,kgEntregados:0.0,pctDistrib:0.0,otif:0.0,motivos:[{motivo:"Cerrado / Ausente Total",kg:365,pctPeso:5.54},{motivo:"No Pedido Total",kg:6222,pctPeso:94.46}]},
+{fecha:"30/11",pedidos:5,kgPedidos:1293.0,kgDespachados:1275.0,kgEntregados:714.0,pctDistrib:56.0,otif:20.0,motivos:[]}
 ];
 /* Histórico de meses YA CERRADOS. Shape por entrada: {mes:"2026-09", mesLabel:"Septiembre 2026",
 totals:{...shape de MONTH_TOTALS...}, daily:[...shape de MONTH_DAILY...]} */
@@ -529,24 +514,11 @@ Doña Flora ya conocido empeora a -121 dias. Critico: 4 posiciones (dos lotes Ma
 100% del censo (495 lotes, antes 396/407 =~97%) -- lotesCriticos sube de 10 a 12, productosDistintos (bajo
 90 dias) de 9 a 10, consistente con la mejora de cobertura, no necesariamente con deterioro real. Sin
 fallas de login ni de publicacion en esta etapa del relevamiento de Stock. */
-var PRODUCTS = [
-{producto:"Manty Pan 200 x 10", posiciones:43},
-{producto:"Cremalda Crema Chantilly", posiciones:42},
-{producto:"Mayonesa Danica Nueva 4x2900cc", posiciones:36},
-{producto:"Mayonesa Danica Nueva 192x8cc", posiciones:23},
-{producto:"Margadán Pan 500 x 12", posiciones:22},
-{producto:"Danica Cyr 500 x 12", posiciones:20},
-{producto:"Mayonesa Danica 24x500ml", posiciones:19},
-{producto:"Ketchup Danica Nuevo 192x8g", posiciones:18},
-{producto:"Ketchup Danica Nuevo 4x3000g", posiciones:18},
-{producto:"Salsa Barbacoa Danica 24x220g", posiciones:17}
-];
-var SECTORS = [
-{sector:"Ambiente", n:292}, {sector:"T. Controlada", n:100}, {sector:"PK Ambiente", n:46}, {sector:"Rotura", n:45}, {sector:"PK T. Controlada", n:7}, {sector:"Muelle", n:5}
-];
-var STATUS = [{estado:"Available", n:443}, {estado:"Rotura", n:43}, {estado:"Critico", n:4}, {estado:"Vencido", n:4}, {estado:"Bloqueado", n:1}];
-var TOTAL_SISTEMA = 495;
-var MUESTRA = {n:495, pct:100, productosDistintos:57, posicionesRotura:43, corte:"30/11/2026 07:40"};
+var PRODUCTS = [{"producto":"Cremalda Crema Chantilly","posiciones":42},{"producto":"Manty Pan 200 x 10","posiciones":41},{"producto":"Mayonesa Danica Nueva 4x2900cc","posiciones":36},{"producto":"Margadán Pan 500 x 12","posiciones":22},{"producto":"Mayonesa D´Fiesta24x500ml","posiciones":20},{"producto":"Mayonesa Danica 24x500ml","posiciones":19},{"producto":"Danica Cyr 500 x 12","posiciones":19},{"producto":"Ketchup Danica Nuevo 4x3000g","posiciones":18},{"producto":"Mayonesa Danica Nueva 192x8cc","posiciones":18},{"producto":"Salsa Barbacoa Danica 24x220g","posiciones":17}];
+var SECTORS = [{"sector":"Ambiente","n":294},{"sector":"T. Controlada","n":88},{"sector":"Rotura","n":45},{"sector":"PK Ambiente","n":45},{"sector":"Muelle","n":12},{"sector":"PK T. Controlada","n":7}];
+var STATUS = [{"estado":"Available","n":439},{"estado":"Rotura","n":43},{"estado":"Vencido","n":4},{"estado":"Critico","n":4},{"estado":"Bloqueado","n":1}];
+var TOTAL_SISTEMA = 491;
+var MUESTRA = {"n":491,"pct":100,"productosDistintos":58,"posicionesRotura":43,"corte":"01/12/2026 07:40"};
 /* Serie diaria de posiciones totales ocupadas (a pedido del usuario, 30/09/2026). Mantenimiento diario:
 hacer PUSH de {fecha:"dd/mm", total:TOTAL_SISTEMA} cada corrida (nunca reconstruir desde cero) y
 dedupe por fecha si la tarea corre 2 veces el mismo día (reemplazar la entrada existente de esa fecha
@@ -600,217 +572,15 @@ var STOCK_HISTORY = [
 {fecha:"19/11", total:423},
 {fecha:"20/11", total:473},
 {fecha:"26/11", total:407},
-{fecha:"30/11", total:495}
+{fecha:"30/11", total:495},
+{fecha:"01/12", total:491}
 ];
-var STOCK_DETALLE = [
-{producto:"Manty Pan 200 x 10", posiciones:43, bultos:19805, unidades:19805, estado:"Available"},
-{producto:"Cremalda Crema Chantilly", posiciones:39, bultos:3388, unidades:3388, estado:"Available"},
-{producto:"Mayonesa Danica Nueva 4x2900cc", posiciones:36, bultos:3239, unidades:3239, estado:"Available"},
-{producto:"Margadán Pan 500 x 12", posiciones:22, bultos:3230, unidades:3230, estado:"Available"},
-{producto:"Mayonesa Danica Nueva 192x8cc", posiciones:21, bultos:6123, unidades:6123, estado:"Available"},
-{producto:"Danica Cyr 500 x 12", posiciones:20, bultos:2973, unidades:2973, estado:"Available"},
-{producto:"Ketchup Danica Nuevo 4x3000g", posiciones:17, bultos:1467, unidades:1467, estado:"Available"},
-{producto:"Salsa Barbacoa Danica 24x220g", posiciones:17, bultos:2263, unidades:2263, estado:"Available"},
-{producto:"Ketchup Danica Nuevo 192x8g", posiciones:16, bultos:4840, unidades:4840, estado:"Available"},
-{producto:"Mayonesa Danica 24x500ml", posiciones:15, bultos:1125, unidades:1125, estado:"Available"},
-{producto:"Doña Flora Ref. B 10x 1/2 Kg", posiciones:14, bultos:1746, unidades:1746, estado:"Available"},
-{producto:"Mayonesa D´Fiesta 24x250ml", posiciones:13, bultos:1635, unidades:1635, estado:"Available"},
-{producto:"Manty Pan 100 x 20", posiciones:12, bultos:5291, unidades:5291, estado:"Available"},
-{producto:"Ketchup D’Fiesta 24x 220g", posiciones:12, bultos:1519, unidades:1519, estado:"Available"},
-{producto:"Mayonesa D´Fiesta24x500ml", posiciones:10, bultos:705, unidades:705, estado:"Available"},
-{producto:"Danica Soft Margarina Vegetal Pote 24x200g", posiciones:9, bultos:947, unidades:947, estado:"Available"},
-{producto:"Mayonesa D´Fiesta 8x1000ml", posiciones:9, bultos:885, unidades:885, estado:"Available"},
-{producto:"Grasa Doña Flora 12x 1Kg", posiciones:7, bultos:478, unidades:478, estado:"Available"},
-{producto:"Salsa Golf Danica Nueva 4x2900cc", posiciones:7, bultos:591, unidades:591, estado:"Available"},
-{producto:"Ketchup D’Fiesta 24x 220gr", posiciones:7, bultos:876, unidades:876, estado:"Available"},
-{producto:"Manty Pan Untar y Cocinar 30x200", posiciones:6, bultos:7, unidades:7, estado:"Rotura"},
-{producto:"Mostaza Danica Nueva 192x8g", posiciones:6, bultos:1642, unidades:1642, estado:"Available"},
-{producto:"Salsa Golf Danica 24x220ml", posiciones:6, bultos:774, unidades:774, estado:"Available"},
-{producto:"Mayonesa Danica 24x250ml", posiciones:6, bultos:807, unidades:807, estado:"Available"},
-{producto:"Mayo Red Cal Mayodán 4x2900cc", posiciones:5, bultos:402, unidades:402, estado:"Available"},
-{producto:"Mayonesa Mayodán Nueva 24x250cc", posiciones:5, bultos:599, unidades:599, estado:"Available"},
-{producto:"Ketchup Danica Nuevo 24x50g", posiciones:5, bultos:2358, unidades:2358, estado:"Available"},
-{producto:"Mostaza Danica 24x220g 9202", posiciones:5, bultos:573, unidades:573, estado:"Available"},
-{producto:"Mostaza Americana Danica 24x475g", posiciones:5, bultos:364, unidades:364, estado:"Available"},
-{producto:"Mayonesa Mayodán Nueva 24x500cc", posiciones:4, bultos:261, unidades:261, estado:"Available"},
-{producto:"Mostaza Danica Nueva 4x3000g", posiciones:4, bultos:357, unidades:357, estado:"Available"},
-{producto:"Ketchup Danica 24x475g", posiciones:4, bultos:298, unidades:298, estado:"Available"},
-{producto:"Cremalda Crema Chantilly", posiciones:3, bultos:5, unidades:5, estado:"Rotura"},
-{producto:"Danica Marg Vegetal Pan 30x200g", posiciones:3, bultos:7, unidades:7, estado:"Rotura"},
-{producto:"Salsa Barbacoa Danica 4x3000g", posiciones:3, bultos:225, unidades:225, estado:"Available"},
-{producto:"Barbacoa D’Fiesta 12x 220gr 9552", posiciones:3, bultos:373, unidades:373, estado:"Available"},
-{producto:"Mostaza D’Fiesta 24x220gr", posiciones:3, bultos:242, unidades:242, estado:"Available"},
-{producto:"Mayonesa Danica Equilibrio 24x500cc", posiciones:3, bultos:211, unidades:211, estado:"Available"},
-{producto:"Salsa Cheddar 20x100cc", posiciones:3, bultos:892, unidades:892, estado:"Available"},
-{producto:"Margadán Marg Vegetal Pan 30x200g", posiciones:2, bultos:5, unidades:5, estado:"Rotura"},
-{producto:"Danica Marg Vegetal Pan 12x500g", posiciones:2, bultos:2, unidades:2, estado:"Rotura"},
-{producto:"Mostaza Danica Nueva 192x8g", posiciones:2, bultos:2, unidades:2, estado:"Rotura"},
-{producto:"Mostaza Danica Nueva 24x60g", posiciones:2, bultos:2, unidades:2, estado:"Rotura"},
-{producto:"Ketchup Danica Nuevo 192x8g", posiciones:2, bultos:5, unidades:5, estado:"Rotura"},
-{producto:"Mayonesa Danica Nueva 192x8cc", posiciones:2, bultos:4, unidades:4, estado:"Rotura"},
-{producto:"Mayonesa Danica 24x500ml", posiciones:2, bultos:13, unidades:13, estado:"Rotura"},
-{producto:"Cheddar Danica 24x220 Ml", posiciones:2, bultos:9, unidades:9, estado:"Rotura"},
-{producto:"Doña Flora Masas y Batidos Sachet 12x1Kg", posiciones:2, bultos:92, unidades:92, estado:"Available"},
-{producto:"Danica Marg Vegetal Pan 30x200g", posiciones:2, bultos:205, unidades:205, estado:"Available"},
-{producto:"Danica Dor Cremosa Marg Veg Pote 24x210g", posiciones:2, bultos:112, unidades:112, estado:"Available"},
-{producto:"Mayonesa Mayodán Nueva 8x1000cc", posiciones:2, bultos:137, unidades:137, estado:"Available"},
-{producto:"Mostaza Danica Nueva 24x60g", posiciones:2, bultos:548, unidades:548, estado:"Available"},
-{producto:"Aditivo Mejorador Impuldán x10Kg", posiciones:2, bultos:130, unidades:130, estado:"Available"},
-{producto:"Pol Budin Tipo Ingles Vainilla Danmix x5", posiciones:2, bultos:300, unidades:300, estado:"Available"},
-{producto:"Aditivo Gelante Danasweet x14Kg", posiciones:2, bultos:19, unidades:19, estado:"Available"},
-{producto:"Mayonesa Danica 24x500ml", posiciones:2, bultos:156, unidades:156, estado:"Critico"},
-{producto:"Mayonesa Danica 8x1000ml", posiciones:2, bultos:171, unidades:171, estado:"Available"},
-{producto:"Mayonesa Danica Equilibrio 24x500cc", posiciones:2, bultos:115, unidades:115, estado:"Critico"},
-{producto:"Cheddar Danica 8x1000 Ml", posiciones:2, bultos:208, unidades:208, estado:"Available"},
-{producto:"Doña Flora Ref. B 10x 1/2 Kg", posiciones:1, bultos:1, unidades:1, estado:"Rotura"},
-{producto:"Danica Equilibrio Marg Vegetal Pote 24x220g", posiciones:1, bultos:1, unidades:1, estado:"Rotura"},
-{producto:"Margadán Marg Vegetal Pan 12x500g", posiciones:1, bultos:1, unidades:1, estado:"Rotura"},
-{producto:"Danica Soft Margarina Vegetal Pote 24x200g", posiciones:1, bultos:1, unidades:1, estado:"Rotura"},
-{producto:"Danica Dor Cremosa Marg Veg Pote 24x210g", posiciones:1, bultos:1, unidades:1, estado:"Rotura"},
-{producto:"Mayonesa D´Fiesta24x500ml", posiciones:1, bultos:1, unidades:1, estado:"Rotura"},
-{producto:"Mayonesa D´Fiesta 8x1000ml", posiciones:1, bultos:1, unidades:1, estado:"Rotura"},
-{producto:"Mayonesa Mayodán Nueva 8x1000cc", posiciones:1, bultos:3, unidades:3, estado:"Rotura"},
-{producto:"Mayonesa D´Fiesta 24x250ml", posiciones:1, bultos:7, unidades:7, estado:"Rotura"},
-{producto:"Mayo Red Lip D´Fiesta 20x100cc", posiciones:1, bultos:1, unidades:1, estado:"Rotura"},
-{producto:"Salsa Barbacoa Danica 4x3000g", posiciones:1, bultos:2, unidades:2, estado:"Rotura"},
-{producto:"Ketchup Danica Nuevo 4x3000g", posiciones:1, bultos:2, unidades:2, estado:"Rotura"},
-{producto:"Barbacoa D’Fiesta 12x 220gr 9552", posiciones:1, bultos:6, unidades:6, estado:"Rotura"},
-{producto:"Mayonesa Danica 24x250ml", posiciones:1, bultos:15, unidades:15, estado:"Rotura"},
-{producto:"Cheddar Danica 8x1000 Ml", posiciones:1, bultos:1, unidades:1, estado:"Rotura"},
-{producto:"Doña Flora Masas y Batidos Sachet 12x1Kg", posiciones:1, bultos:60, unidades:60, estado:"Vencido"},
-{producto:"Margadán Marg Vegetal Pan 12x500g", posiciones:1, bultos:2, unidades:2, estado:"Bloqueado"},
-{producto:"Margadán Marg Vegetal Pan 12x500g", posiciones:1, bultos:2, unidades:2, estado:"Available"},
-{producto:"Mayonessa D Fiesta x 2900cc", posiciones:1, bultos:48, unidades:48, estado:"Available"},
-{producto:"Mostaza Danica Nueva 4x3000g", posiciones:1, bultos:90, unidades:90, estado:"Vencido"},
-{producto:"Mayo Red Lip D´Fiesta 20x100cc", posiciones:1, bultos:269, unidades:269, estado:"Available"},
-{producto:"Salsa Golf Danica Nueva 4x2900cc", posiciones:1, bultos:90, unidades:90, estado:"Vencido"},
-{producto:"Pol Bizcochuelo Vainilla Danmix x10Kg", posiciones:1, bultos:16, unidades:16, estado:"Available"},
-{producto:"Crema Pastelera en Frío Cremalda x5Kg", posiciones:1, bultos:7, unidades:7, estado:"Vencido"},
-{producto:"Crema Pastelera en Frío Cremalda x5Kg", posiciones:1, bultos:127, unidades:127, estado:"Available"},
-{producto:"Polvo Para Hornear Danafort x10.8Kg", posiciones:1, bultos:22, unidades:22, estado:"Available"},
-{producto:"Cheddar Danica 24x220 Ml", posiciones:1, bultos:20, unidades:20, estado:"Available"}
-];
-var STOCK_LOTS = {
-Vencido: [
-{producto:"Doña Flora Masas y Batidos Sachet 12x1Kg", lote:"544500704", pallet:"424590", vencimiento:"01/08/2026", dias:-121, bultos:60},
-{producto:"Mostaza Danica Nueva 4x3000g", lote:"545540703", pallet:"390125", vencimiento:"02/10/2026", dias:-59, bultos:90},
-{producto:"Crema Pastelera en Frío Cremalda x5Kg", lote:"6155426", pallet:"413325", vencimiento:"06/10/2026", dias:-55, bultos:7},
-{producto:"Salsa Golf Danica Nueva 4x2900cc", lote:"618240702", pallet:"415906", vencimiento:"24/10/2026", dias:-37, bultos:90}
-],
-Critico: [
-{producto:"Mayonesa Danica Equilibrio 24x500cc", lote:"610241501", pallet:"413336", vencimiento:"27/12/2026", dias:27, bultos:66},
-{producto:"Mayonesa Danica Equilibrio 24x500cc", lote:"610241503", pallet:"408441", vencimiento:"27/12/2026", dias:27, bultos:49},
-{producto:"Mayonesa Danica 24x500ml", lote:"644241501", pallet:"443892", vencimiento:"22/02/2027", dias:84, bultos:78},
-{producto:"Mayonesa Danica 24x500ml", lote:"644641503", pallet:"444868", vencimiento:"26/02/2027", dias:88, bultos:78}
-],
-"Control de Calidad": [
-
-],
-Rotura: [
-{producto:"Barbacoa D’Fiesta 12x 220gr 9552", posiciones:1, bultos:6},
-{producto:"Cheddar Danica 24x220 Ml", posiciones:2, bultos:9},
-{producto:"Cheddar Danica 8x1000 Ml", posiciones:1, bultos:1},
-{producto:"Cremalda Crema Chantilly", posiciones:3, bultos:5},
-{producto:"Danica Dor Cremosa Marg Veg Pote 24x210g", posiciones:1, bultos:1},
-{producto:"Danica Equilibrio Marg Vegetal Pote 24x220g", posiciones:1, bultos:1},
-{producto:"Danica Marg Vegetal Pan 12x500g", posiciones:2, bultos:2},
-{producto:"Danica Marg Vegetal Pan 30x200g", posiciones:3, bultos:7},
-{producto:"Danica Soft Margarina Vegetal Pote 24x200g", posiciones:1, bultos:1},
-{producto:"Doña Flora Ref. B 10x 1/2 Kg", posiciones:1, bultos:1},
-{producto:"Ketchup Danica Nuevo 192x8g", posiciones:2, bultos:5},
-{producto:"Ketchup Danica Nuevo 4x3000g", posiciones:1, bultos:2},
-{producto:"Manty Pan Untar y Cocinar 30x200", posiciones:6, bultos:7},
-{producto:"Margadán Marg Vegetal Pan 12x500g", posiciones:1, bultos:1},
-{producto:"Margadán Marg Vegetal Pan 30x200g", posiciones:2, bultos:5},
-{producto:"Mayo Red Lip D´Fiesta 20x100cc", posiciones:1, bultos:1},
-{producto:"Mayonesa Danica 24x250ml", posiciones:1, bultos:15},
-{producto:"Mayonesa Danica 24x500ml", posiciones:2, bultos:13},
-{producto:"Mayonesa Danica Nueva 192x8cc", posiciones:2, bultos:4},
-{producto:"Mayonesa D´Fiesta 24x250ml", posiciones:1, bultos:7},
-{producto:"Mayonesa D´Fiesta 8x1000ml", posiciones:1, bultos:1},
-{producto:"Mayonesa D´Fiesta24x500ml", posiciones:1, bultos:1},
-{producto:"Mayonesa Mayodán Nueva 8x1000cc", posiciones:1, bultos:3},
-{producto:"Mostaza Danica Nueva 192x8g", posiciones:2, bultos:2},
-{producto:"Mostaza Danica Nueva 24x60g", posiciones:2, bultos:2},
-{producto:"Salsa Barbacoa Danica 4x3000g", posiciones:1, bultos:2}
-],
-Bloqueado: [
-{producto:"Margadán Marg Vegetal Pan 12x500g", lote:"636400101", posiciones:1, bultos:2}
-]
-};
-var BUCKETS = [{rango:"<30 días", n:6}, {rango:"30-89 días", n:6}, {rango:"90-179 días", n:60}, {rango:"180-269 días", n:237}, {rango:"270+ días", n:186}];
-var PRODUCT_MIN = [
-{producto:"Doña Flora Masas y Batidos Sachet 12x1Kg", dias:-121},
-{producto:"Mostaza Danica Nueva 4x3000g", dias:-59},
-{producto:"Crema Pastelera en Frío Cremalda x5Kg", dias:-55},
-{producto:"Salsa Golf Danica Nueva 4x2900cc", dias:-37},
-{producto:"Mayonesa Danica Equilibrio 24x500cc", dias:27},
-{producto:"Mayonesa Danica Nueva 192x8cc", dias:57},
-{producto:"Salsa Barbacoa Danica 4x3000g", dias:80},
-{producto:"Cheddar Danica 24x220 Ml", dias:80},
-{producto:"Cheddar Danica 8x1000 Ml", dias:83},
-{producto:"Mayonesa Danica 24x500ml", dias:84},
-{producto:"Danica Dor Cremosa Marg Veg Pote 24x210g", dias:90},
-{producto:"Polvo Para Hornear Danafort x10.8Kg", dias:107},
-{producto:"Aditivo Gelante Danasweet x14Kg", dias:128},
-{producto:"Manty Pan Untar y Cocinar 30x200", dias:140},
-{producto:"Mayonesa D´Fiesta24x500ml", dias:142},
-{producto:"Salsa Golf Danica 24x220ml", dias:148},
-{producto:"Mostaza Danica Nueva 192x8g", dias:151},
-{producto:"Doña Flora Ref. B 10x 1/2 Kg", dias:152},
-{producto:"Danica Soft Margarina Vegetal Pote 24x200g", dias:153},
-{producto:"Cremalda Crema Chantilly", dias:155},
-{producto:"Margadán Marg Vegetal Pan 12x500g", dias:155},
-{producto:"Grasa Doña Flora 12x 1Kg", dias:156},
-{producto:"Danica Marg Vegetal Pan 30x200g", dias:160},
-{producto:"Danica Marg Vegetal Pan 12x500g", dias:160},
-{producto:"Margadán Marg Vegetal Pan 30x200g", dias:176},
-{producto:"Ketchup Danica Nuevo 4x3000g", dias:179},
-{producto:"Danica Equilibrio Marg Vegetal Pote 24x220g", dias:182},
-{producto:"Manty Pan 100 x 20", dias:185},
-{producto:"Mayonesa Mayodán Nueva 24x250cc", dias:188},
-{producto:"Mayo Red Lip D´Fiesta 20x100cc", dias:191},
-{producto:"Mayonesa D´Fiesta 24x250ml", dias:196},
-{producto:"Mayonesa Danica 24x250ml", dias:199},
-{producto:"Barbacoa D’Fiesta 12x 220gr 9552", dias:208},
-{producto:"Mayo Red Cal Mayodán 4x2900cc", dias:213},
-{producto:"Mostaza Americana Danica 24x475g", dias:213},
-{producto:"Manty Pan 200 x 10", dias:216},
-{producto:"Mostaza Danica Nueva 24x60g", dias:221},
-{producto:"Danica Cyr 500 x 12", dias:240},
-{producto:"Margadán Pan 500 x 12", dias:242},
-{producto:"Mayonesa Mayodán Nueva 8x1000cc", dias:246},
-{producto:"Salsa Cheddar 20x100cc", dias:254},
-{producto:"Mayonessa D Fiesta x 2900cc", dias:262},
-{producto:"Mayonesa Danica 8x1000ml", dias:268},
-{producto:"Mayonesa D´Fiesta 8x1000ml", dias:273},
-{producto:"Mayonesa Mayodán Nueva 24x500cc", dias:283},
-{producto:"Ketchup Danica 24x475g", dias:284},
-{producto:"Mayonesa Danica Nueva 4x2900cc", dias:287},
-{producto:"Ketchup Danica Nuevo 192x8g", dias:288},
-{producto:"Ketchup Danica Nuevo 24x50g", dias:291},
-{producto:"Aditivo Mejorador Impuldán x10Kg", dias:302},
-{producto:"Mostaza D’Fiesta 24x220gr", dias:302},
-{producto:"Pol Bizcochuelo Vainilla Danmix x10Kg", dias:310},
-{producto:"Ketchup D’Fiesta 24x 220g", dias:310},
-{producto:"Mostaza Danica 24x220g 9202", dias:311},
-{producto:"Ketchup D’Fiesta 24x 220gr", dias:318},
-{producto:"Salsa Barbacoa Danica 24x220g", dias:338},
-{producto:"Pol Budin Tipo Ingles Vainilla Danmix x5", dias:345}
-];
-var VU_KPIS = {lotesMuestra:495, diasMasProximo:-121, lotesCriticos:12, productosDistintos:10, corte:"30/11/2026 07:40"};
-var SOON = [
-{producto:"Doña Flora Masas y Batidos Sachet 12x1Kg", lote:"544500704", pallet:"424590", vencimiento:"01/08/2026", dias:-121, estado:"Vencido"},
-{producto:"Mostaza Danica Nueva 4x3000g", lote:"545540703", pallet:"390125", vencimiento:"02/10/2026", dias:-59, estado:"Vencido"},
-{producto:"Crema Pastelera en Frío Cremalda x5Kg", lote:"6155426", pallet:"413325", vencimiento:"06/10/2026", dias:-55, estado:"Vencido"},
-{producto:"Salsa Golf Danica Nueva 4x2900cc", lote:"618240702", pallet:"415906", vencimiento:"24/10/2026", dias:-37, estado:"Vencido"},
-{producto:"Mayonesa Danica Equilibrio 24x500cc", lote:"610241501", pallet:"413336", vencimiento:"27/12/2026", dias:27, estado:"Critico"},
-{producto:"Mayonesa Danica Equilibrio 24x500cc", lote:"610241503", pallet:"408441", vencimiento:"27/12/2026", dias:27, estado:"Critico"},
-{producto:"Mayonesa Danica Nueva 192x8cc", lote:"614442401", pallet:"419064", vencimiento:"26/01/2027", dias:57, estado:"Rotura"},
-{producto:"Salsa Barbacoa Danica 4x3000g", lote:"608440701", pallet:"426428", vencimiento:"18/02/2027", dias:80, estado:"Rotura"},
-{producto:"Cheddar Danica 24x220 Ml", lote:"626342302", pallet:"L000018991", vencimiento:"18/02/2027", dias:80, estado:"Rotura"},
-{producto:"Cheddar Danica 8x1000 Ml", lote:"626641202", pallet:"L000019947", vencimiento:"21/02/2027", dias:83, estado:"Rotura"}
-];
+var STOCK_DETALLE = [{"producto":"Manty Pan 200 x 10","estado":"Available","posiciones":41,"bultos":18737,"unidades":18737},{"producto":"Cremalda Crema Chantilly","estado":"Available","posiciones":39,"bultos":3388,"unidades":3388},{"producto":"Mayonesa Danica Nueva 4x2900cc","estado":"Available","posiciones":36,"bultos":3239,"unidades":3239},{"producto":"Margadán Pan 500 x 12","estado":"Available","posiciones":22,"bultos":3210,"unidades":3210},{"producto":"Danica Cyr 500 x 12","estado":"Available","posiciones":19,"bultos":2801,"unidades":2801},{"producto":"Mayonesa D´Fiesta24x500ml","estado":"Available","posiciones":19,"bultos":1407,"unidades":1407},{"producto":"Ketchup Danica Nuevo 4x3000g","estado":"Available","posiciones":17,"bultos":1467,"unidades":1467},{"producto":"Salsa Barbacoa Danica 24x220g","estado":"Available","posiciones":17,"bultos":2233,"unidades":2233},{"producto":"Mayonesa Danica Nueva 192x8cc","estado":"Available","posiciones":16,"bultos":4727,"unidades":4727},{"producto":"Mayonesa Danica 24x500ml","estado":"Available","posiciones":15,"bultos":1112,"unidades":1112},{"producto":"Doña Flora Ref. B 10x 1/2 Kg","estado":"Available","posiciones":12,"bultos":1460,"unidades":1460},{"producto":"Mayonesa D´Fiesta 24x250ml","estado":"Available","posiciones":12,"bultos":1620,"unidades":1620},{"producto":"Ketchup Danica Nuevo 192x8g","estado":"Available","posiciones":12,"bultos":3574,"unidades":3574},{"producto":"Ketchup D'Fiesta 24x 220g","estado":"Available","posiciones":11,"bultos":1474,"unidades":1474},{"producto":"Manty Pan 100 x 20","estado":"Available","posiciones":10,"bultos":4295,"unidades":4295},{"producto":"Mayo Red Cal Mayodán 4x2900cc","estado":"Available","posiciones":10,"bultos":852,"unidades":852},{"producto":"Mayonesa D´Fiesta 8x1000ml","estado":"Available","posiciones":9,"bultos":885,"unidades":885},{"producto":"Cheddar Danica 24x220 Ml","estado":"Available","posiciones":9,"bultos":1100,"unidades":1100},{"producto":"Salsa Golf Danica Nueva 4x2900cc","estado":"Available","posiciones":7,"bultos":591,"unidades":591},{"producto":"Manty Pan Untar y Cocinar 30x200","estado":"Rotura","posiciones":6,"bultos":7,"unidades":7},{"producto":"Grasa Doña Flora 12x 1Kg","estado":"Available","posiciones":6,"bultos":432,"unidades":432},{"producto":"Mayonesa Mayodán Nueva 24x500cc","estado":"Available","posiciones":6,"bultos":417,"unidades":417},{"producto":"Ketchup D'Fiesta 24x 220gr","estado":"Available","posiciones":6,"bultos":741,"unidades":741},{"producto":"Salsa Golf Danica 24x220ml","estado":"Available","posiciones":6,"bultos":774,"unidades":774},{"producto":"Mayonesa Danica 24x250ml","estado":"Available","posiciones":6,"bultos":747,"unidades":747},{"producto":"Mayonesa Mayodán Nueva 24x250cc","estado":"Available","posiciones":5,"bultos":599,"unidades":599},{"producto":"Mostaza Danica 24x220g 9202","estado":"Available","posiciones":5,"bultos":558,"unidades":558},{"producto":"Mostaza Americana Danica 24x475g","estado":"Available","posiciones":5,"bultos":349,"unidades":349},{"producto":"Mostaza Danica Nueva 192x8g","estado":"Available","posiciones":4,"bultos":989,"unidades":989},{"producto":"Mostaza Danica Nueva 4x3000g","estado":"Available","posiciones":4,"bultos":357,"unidades":357},{"producto":"Ketchup Danica Nuevo 24x50g","estado":"Available","posiciones":4,"bultos":1734,"unidades":1734},{"producto":"Cheddar Danica 8x1000 Ml","estado":"Available","posiciones":4,"bultos":424,"unidades":424},{"producto":"Ketchup Danica 24x475g","estado":"Available","posiciones":4,"bultos":298,"unidades":298},{"producto":"Cremalda Crema Chantilly","estado":"Rotura","posiciones":3,"bultos":5,"unidades":5},{"producto":"Danica Marg Vegetal Pan 30x200g","estado":"Rotura","posiciones":3,"bultos":7,"unidades":7},{"producto":"Salsa Barbacoa Danica 4x3000g","estado":"Available","posiciones":3,"bultos":225,"unidades":225},{"producto":"Barbacoa D'Fiesta 12x 220gr 9552","estado":"Available","posiciones":3,"bultos":373,"unidades":373},{"producto":"Mostaza D'Fiesta 24x220gr","estado":"Available","posiciones":3,"bultos":242,"unidades":242},{"producto":"Mayonesa Danica Equilibrio 24x500cc","estado":"Available","posiciones":3,"bultos":211,"unidades":211},{"producto":"Salsa Cheddar 20x100cc","estado":"Available","posiciones":3,"bultos":892,"unidades":892},{"producto":"Margadán Marg Vegetal Pan 30x200g","estado":"Rotura","posiciones":2,"bultos":5,"unidades":5},{"producto":"Danica Marg Vegetal Pan 12x500g","estado":"Rotura","posiciones":2,"bultos":2,"unidades":2},{"producto":"Mostaza Danica Nueva 192x8g","estado":"Rotura","posiciones":2,"bultos":2,"unidades":2},{"producto":"Mostaza Danica Nueva 24x60g","estado":"Rotura","posiciones":2,"bultos":2,"unidades":2},{"producto":"Ketchup Danica Nuevo 192x8g","estado":"Rotura","posiciones":2,"bultos":5,"unidades":5},{"producto":"Mayonesa Danica Nueva 192x8cc","estado":"Rotura","posiciones":2,"bultos":4,"unidades":4},{"producto":"Mayonesa Danica 24x500ml","estado":"Rotura","posiciones":2,"bultos":13,"unidades":13},{"producto":"Cheddar Danica 24x220 Ml","estado":"Rotura","posiciones":2,"bultos":9,"unidades":9},{"producto":"Doña Flora Masas y Batidos Sachet 12x1Kg","estado":"Available","posiciones":2,"bultos":92,"unidades":92},{"producto":"Danica Marg Vegetal Pan 30x200g","estado":"Available","posiciones":2,"bultos":205,"unidades":205},{"producto":"Danica Soft Margarina Vegetal Pote 24x200g","estado":"Available","posiciones":2,"bultos":154,"unidades":154},{"producto":"Danica Dor Cremosa Marg Veg Pote 24x210g","estado":"Available","posiciones":2,"bultos":93,"unidades":93},{"producto":"Mayonesa Mayodán Nueva 8x1000cc","estado":"Available","posiciones":2,"bultos":137,"unidades":137},{"producto":"Aditivo Mejorador Impuldán x10Kg","estado":"Available","posiciones":2,"bultos":130,"unidades":130},{"producto":"Pol Budin Tipo Ingles Vainilla Danmix x5","estado":"Available","posiciones":2,"bultos":300,"unidades":300},{"producto":"Aditivo Gelante Danasweet x14Kg","estado":"Available","posiciones":2,"bultos":19,"unidades":19},{"producto":"Mayonesa Danica Nueva 20x100cc","estado":"Available","posiciones":2,"bultos":600,"unidades":600},{"producto":"Mayonesa Danica 24x500ml","estado":"Critico","posiciones":2,"bultos":156,"unidades":156},{"producto":"Mayonesa Danica Equilibrio 24x500cc","estado":"Critico","posiciones":2,"bultos":115,"unidades":115},{"producto":"Doña Flora Ref. B 10x 1/2 Kg","estado":"Rotura","posiciones":1,"bultos":1,"unidades":1},{"producto":"Danica Equilibrio Marg Vegetal Pote 24x220g","estado":"Rotura","posiciones":1,"bultos":1,"unidades":1},{"producto":"Margadán Marg Vegetal Pan 12x500g","estado":"Rotura","posiciones":1,"bultos":1,"unidades":1},{"producto":"Danica Soft Margarina Vegetal Pote 24x200g","estado":"Rotura","posiciones":1,"bultos":1,"unidades":1},{"producto":"Danica Dor Cremosa Marg Veg Pote 24x210g","estado":"Rotura","posiciones":1,"bultos":1,"unidades":1},{"producto":"Mayonesa D´Fiesta24x500ml","estado":"Rotura","posiciones":1,"bultos":1,"unidades":1},{"producto":"Mayonesa D´Fiesta 8x1000ml","estado":"Rotura","posiciones":1,"bultos":1,"unidades":1},{"producto":"Mayonesa Mayodán Nueva 8x1000cc","estado":"Rotura","posiciones":1,"bultos":3,"unidades":3},{"producto":"Mayonesa D´Fiesta 24x250ml","estado":"Rotura","posiciones":1,"bultos":7,"unidades":7},{"producto":"Mayo Red Lip D´Fiesta 20x100cc","estado":"Rotura","posiciones":1,"bultos":1,"unidades":1},{"producto":"Salsa Barbacoa Danica 4x3000g","estado":"Rotura","posiciones":1,"bultos":2,"unidades":2},{"producto":"Ketchup Danica Nuevo 4x3000g","estado":"Rotura","posiciones":1,"bultos":2,"unidades":2},{"producto":"Barbacoa D'Fiesta 12x 220gr 9552","estado":"Rotura","posiciones":1,"bultos":6,"unidades":6},{"producto":"Mayonesa Danica 24x250ml","estado":"Rotura","posiciones":1,"bultos":15,"unidades":15},{"producto":"Cheddar Danica 8x1000 Ml","estado":"Rotura","posiciones":1,"bultos":1,"unidades":1},{"producto":"Doña Flora Masas y Batidos Sachet 12x1Kg","estado":"Vencido","posiciones":1,"bultos":60,"unidades":60},{"producto":"Margadán Marg Vegetal Pan 12x500g","estado":"Bloqueado","posiciones":1,"bultos":2,"unidades":2},{"producto":"Margadán Marg Vegetal Pan 12x500g","estado":"Available","posiciones":1,"bultos":2,"unidades":2},{"producto":"Mayonessa D Fiesta x 2900cc","estado":"Available","posiciones":1,"bultos":48,"unidades":48},{"producto":"Mostaza Danica Nueva 24x60g","estado":"Available","posiciones":1,"bultos":260,"unidades":260},{"producto":"Mostaza Danica Nueva 4x3000g","estado":"Vencido","posiciones":1,"bultos":90,"unidades":90},{"producto":"Mayo Red Lip D´Fiesta 20x100cc","estado":"Available","posiciones":1,"bultos":269,"unidades":269},{"producto":"Salsa Golf Danica Nueva 4x2900cc","estado":"Vencido","posiciones":1,"bultos":90,"unidades":90},{"producto":"Pol Bizcochuelo Vainilla Danmix x10Kg","estado":"Available","posiciones":1,"bultos":16,"unidades":16},{"producto":"Crema Pastelera en Frío Cremalda x5Kg","estado":"Vencido","posiciones":1,"bultos":7,"unidades":7},{"producto":"Crema Pastelera en Frío Cremalda x5Kg","estado":"Available","posiciones":1,"bultos":127,"unidades":127},{"producto":"Polvo Para Hornear Danafort x10.8Kg","estado":"Available","posiciones":1,"bultos":22,"unidades":22},{"producto":"Mayonesa Danica 8x1000ml","estado":"Available","posiciones":1,"bultos":46,"unidades":46}];
+var STOCK_LOTS = {"Vencido":[{"producto":"Doña Flora Masas y Batidos Sachet 12x1Kg","lote":"544500704","pallet":"424590","vencimiento":"01/08/2026","dias":-122,"bultos":60},{"producto":"Mostaza Danica Nueva 4x3000g","lote":"545540703","pallet":"390125","vencimiento":"02/10/2026","dias":-60,"bultos":90},{"producto":"Crema Pastelera en Frío Cremalda x5Kg","lote":"6155426","pallet":"413325","vencimiento":"06/10/2026","dias":-56,"bultos":7},{"producto":"Salsa Golf Danica Nueva 4x2900cc","lote":"618240702","pallet":"415906","vencimiento":"24/10/2026","dias":-38,"bultos":90}],"Critico":[{"producto":"Mayonesa Danica Equilibrio 24x500cc","lote":"610241501","pallet":"413336","vencimiento":"27/12/2026","dias":26,"bultos":66},{"producto":"Mayonesa Danica Equilibrio 24x500cc","lote":"610241503","pallet":"408441","vencimiento":"27/12/2026","dias":26,"bultos":49},{"producto":"Mayonesa Danica 24x500ml","lote":"644241501","pallet":"443892","vencimiento":"22/02/2027","dias":83,"bultos":78},{"producto":"Mayonesa Danica 24x500ml","lote":"644641503","pallet":"444868","vencimiento":"26/02/2027","dias":87,"bultos":78}],"Control de Calidad":[],"Rotura":[{"producto":"Barbacoa D'Fiesta 12x 220gr 9552","posiciones":1,"bultos":6},{"producto":"Cheddar Danica 24x220 Ml","posiciones":2,"bultos":9},{"producto":"Cheddar Danica 8x1000 Ml","posiciones":1,"bultos":1},{"producto":"Cremalda Crema Chantilly","posiciones":3,"bultos":5},{"producto":"Danica Dor Cremosa Marg Veg Pote 24x210g","posiciones":1,"bultos":1},{"producto":"Danica Equilibrio Marg Vegetal Pote 24x220g","posiciones":1,"bultos":1},{"producto":"Danica Marg Vegetal Pan 12x500g","posiciones":2,"bultos":2},{"producto":"Danica Marg Vegetal Pan 30x200g","posiciones":3,"bultos":7},{"producto":"Danica Soft Margarina Vegetal Pote 24x200g","posiciones":1,"bultos":1},{"producto":"Doña Flora Ref. B 10x 1/2 Kg","posiciones":1,"bultos":1},{"producto":"Ketchup Danica Nuevo 192x8g","posiciones":2,"bultos":5},{"producto":"Ketchup Danica Nuevo 4x3000g","posiciones":1,"bultos":2},{"producto":"Manty Pan Untar y Cocinar 30x200","posiciones":6,"bultos":7},{"producto":"Margadán Marg Vegetal Pan 12x500g","posiciones":1,"bultos":1},{"producto":"Margadán Marg Vegetal Pan 30x200g","posiciones":2,"bultos":5},{"producto":"Mayo Red Lip D´Fiesta 20x100cc","posiciones":1,"bultos":1},{"producto":"Mayonesa D´Fiesta 24x250ml","posiciones":1,"bultos":7},{"producto":"Mayonesa D´Fiesta 8x1000ml","posiciones":1,"bultos":1},{"producto":"Mayonesa D´Fiesta24x500ml","posiciones":1,"bultos":1},{"producto":"Mayonesa Danica 24x250ml","posiciones":1,"bultos":15},{"producto":"Mayonesa Danica 24x500ml","posiciones":2,"bultos":13},{"producto":"Mayonesa Danica Nueva 192x8cc","posiciones":2,"bultos":4},{"producto":"Mayonesa Mayodán Nueva 8x1000cc","posiciones":1,"bultos":3},{"producto":"Mostaza Danica Nueva 192x8g","posiciones":2,"bultos":2},{"producto":"Mostaza Danica Nueva 24x60g","posiciones":2,"bultos":2},{"producto":"Salsa Barbacoa Danica 4x3000g","posiciones":1,"bultos":2}],"Bloqueado":[{"producto":"Margadán Marg Vegetal Pan 12x500g","lote":"636400101","posiciones":1,"bultos":2}]};
+var BUCKETS = [{"rango":"<30 días","n":6},{"rango":"30-89 días","n":8},{"rango":"90-179 días","n":55},{"rango":"180-269 días","n":226},{"rango":"270+ días","n":196}];
+var PRODUCT_MIN = [{"producto":"Doña Flora Masas y Batidos Sachet 12x1Kg","dias":-122},{"producto":"Mostaza Danica Nueva 4x3000g","dias":-60},{"producto":"Crema Pastelera en Frío Cremalda x5Kg","dias":-56},{"producto":"Salsa Golf Danica Nueva 4x2900cc","dias":-38},{"producto":"Mayonesa Danica Equilibrio 24x500cc","dias":26},{"producto":"Mayonesa Danica Nueva 192x8cc","dias":56},{"producto":"Salsa Barbacoa Danica 4x3000g","dias":79},{"producto":"Cheddar Danica 24x220 Ml","dias":79},{"producto":"Cheddar Danica 8x1000 Ml","dias":82},{"producto":"Mayonesa Danica 24x500ml","dias":83},{"producto":"Danica Dor Cremosa Marg Veg Pote 24x210g","dias":89},{"producto":"Polvo Para Hornear Danafort x10.8Kg","dias":106},{"producto":"Aditivo Gelante Danasweet x14Kg","dias":127},{"producto":"Manty Pan Untar y Cocinar 30x200","dias":139},{"producto":"Mayonesa D´Fiesta24x500ml","dias":141},{"producto":"Salsa Golf Danica 24x220ml","dias":147},{"producto":"Mostaza Danica Nueva 192x8g","dias":150},{"producto":"Doña Flora Ref. B 10x 1/2 Kg","dias":151},{"producto":"Danica Soft Margarina Vegetal Pote 24x200g","dias":152},{"producto":"Cremalda Crema Chantilly","dias":154},{"producto":"Margadán Marg Vegetal Pan 12x500g","dias":154},{"producto":"Grasa Doña Flora 12x 1Kg","dias":155},{"producto":"Danica Marg Vegetal Pan 30x200g","dias":159},{"producto":"Danica Marg Vegetal Pan 12x500g","dias":159},{"producto":"Margadán Marg Vegetal Pan 30x200g","dias":175},{"producto":"Ketchup Danica Nuevo 4x3000g","dias":178},{"producto":"Danica Equilibrio Marg Vegetal Pote 24x220g","dias":181},{"producto":"Manty Pan 100 x 20","dias":184},{"producto":"Mayonesa Mayodán Nueva 24x250cc","dias":187},{"producto":"Mayo Red Lip D´Fiesta 20x100cc","dias":190},{"producto":"Mayonesa D´Fiesta 24x250ml","dias":195},{"producto":"Mayonesa Danica 24x250ml","dias":198},{"producto":"Barbacoa D'Fiesta 12x 220gr 9552","dias":207},{"producto":"Mayo Red Cal Mayodán 4x2900cc","dias":212},{"producto":"Mostaza Americana Danica 24x475g","dias":212},{"producto":"Manty Pan 200 x 10","dias":215},{"producto":"Mostaza Danica Nueva 24x60g","dias":220},{"producto":"Danica Cyr 500 x 12","dias":239},{"producto":"Margadán Pan 500 x 12","dias":241},{"producto":"Mayonesa Mayodán Nueva 8x1000cc","dias":245},{"producto":"Mayonesa Danica Nueva 20x100cc","dias":246},{"producto":"Salsa Cheddar 20x100cc","dias":253},{"producto":"Mayonessa D Fiesta x 2900cc","dias":261},{"producto":"Mayonesa Danica 8x1000ml","dias":267},{"producto":"Mayonesa D´Fiesta 8x1000ml","dias":272},{"producto":"Mayonesa Mayodán Nueva 24x500cc","dias":281},{"producto":"Ketchup Danica 24x475g","dias":283},{"producto":"Mayonesa Danica Nueva 4x2900cc","dias":286},{"producto":"Ketchup Danica Nuevo 192x8g","dias":287},{"producto":"Ketchup Danica Nuevo 24x50g","dias":290},{"producto":"Aditivo Mejorador Impuldán x10Kg","dias":301},{"producto":"Mostaza D'Fiesta 24x220gr","dias":301},{"producto":"Pol Bizcochuelo Vainilla Danmix x10Kg","dias":309},{"producto":"Ketchup D'Fiesta 24x 220g","dias":309},{"producto":"Mostaza Danica 24x220g 9202","dias":310},{"producto":"Ketchup D'Fiesta 24x 220gr","dias":317},{"producto":"Salsa Barbacoa Danica 24x220g","dias":337},{"producto":"Pol Budin Tipo Ingles Vainilla Danmix x5","dias":344}];
+var VU_KPIS = {"lotesMuestra":491,"diasMasProximo":-122,"lotesCriticos":14,"productosDistintos":11,"corte":"01/12/2026 07:40"};
+var SOON = [{"producto":"Doña Flora Masas y Batidos Sachet 12x1Kg","lote":"544500704","pallet":"424590","vencimiento":"01/08/2026","dias":-122,"estado":"Vencido"},{"producto":"Mostaza Danica Nueva 4x3000g","lote":"545540703","pallet":"390125","vencimiento":"02/10/2026","dias":-60,"estado":"Vencido"},{"producto":"Crema Pastelera en Frío Cremalda x5Kg","lote":"6155426","pallet":"413325","vencimiento":"06/10/2026","dias":-56,"estado":"Vencido"},{"producto":"Salsa Golf Danica Nueva 4x2900cc","lote":"618240702","pallet":"415906","vencimiento":"24/10/2026","dias":-38,"estado":"Vencido"},{"producto":"Mayonesa Danica Equilibrio 24x500cc","lote":"610241501","pallet":"413336","vencimiento":"27/12/2026","dias":26,"estado":"Critico"},{"producto":"Mayonesa Danica Equilibrio 24x500cc","lote":"610241503","pallet":"408441","vencimiento":"27/12/2026","dias":26,"estado":"Critico"},{"producto":"Mayonesa Danica Nueva 192x8cc","lote":"614442401","pallet":"419064","vencimiento":"26/01/2027","dias":56,"estado":"Rotura"},{"producto":"Salsa Barbacoa Danica 4x3000g","lote":"608440701","pallet":"426428","vencimiento":"18/02/2027","dias":79,"estado":"Rotura"},{"producto":"Cheddar Danica 24x220 Ml","lote":"626342302","pallet":"L000018991","vencimiento":"18/02/2027","dias":79,"estado":"Rotura"},{"producto":"Cheddar Danica 8x1000 Ml","lote":"626641202","pallet":"L000019947","vencimiento":"21/02/2027","dias":82,"estado":"Rotura"}];
 /* ================= HELPERS ================= */
 function fmt(n){ if(n===null||n===undefined) return '—'; return Math.round(n).toLocaleString('es-AR'); }
 function pct(n){ return n.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}) + '%'; }
