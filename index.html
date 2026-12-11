@@ -86,7 +86,7 @@ tr:hover td{background:var(--panel-2);}
 <div class="eyebrow">Refinería del Centro · iFlow BI</div>
 <h1>Reporte de Gestión iFlow</h1>
 </div>
-<div class="meta">Cumplimiento: diciembre 2026 (acum. al 09/12)<br>Stock / Vida útil: corte 10/12/2026 07:40</div>
+<div class="meta">Cumplimiento: semana 04/12 al 10/12<br>Stock / Vida útil: corte 10/12/2026 07:40</div>
 </div>
 
 <nav class="tabs">
@@ -198,7 +198,7 @@ tr:hover td{background:var(--panel-2);}
 
 <div class="foot">
 <span>Refinería del Centro · iFlow BI · Dossier Performance / Dashboard Stock (MicroStrategy)</span>
-<span>Reporte unificado generado 10/12/2026</span>
+<span>Reporte unificado generado 11/12/2026</span>
 </div>
 </div>
 
@@ -222,7 +222,7 @@ document.head.appendChild(s1);
 /* Nombre y corte del mes en curso — únicas 2 variables a tocar cada corrida para los títulos dinámicos
 (reemplaza el esquema anterior de 3 strings hardcodeados por separado). */
 var MES_ACTUAL_LABEL = "diciembre 2026";
-var MES_ACTUAL_CORTE = "09/12";
+var MES_ACTUAL_CORTE = "10/12";
 /* WEEK_RANGE_LABEL/DAILY/WEEK_TOTALS quedaron DEPRECADOS (30/09/2026, a pedido del usuario: selector
 para elegir semana). Ahora la vista "Semana" se deriva 100% de MONTH_DAILY + MONTHLY_HISTORY vía
 getAllWeeks() más abajo (ventanas móviles de 7 días calendario terminando en el día más reciente
@@ -393,8 +393,8 @@ directo de la columna del dossier. Motivos del mes sin cambios (1.541 kg, mismas
 exacta). 08/12 reverificado: sigue sin pedidos (día sin movimiento). Stock/Vida útil: combo "Fecha
 Actualización" seguía en 09/12/2026 07:40:26, sin snapshot más nuevo disponible — no se recensó, se
 reutilizan intactos los valores de la corrida de la mañana. Sin fallas de login ni de publicación. */
-var MONTH_TOTALS = {"pedidos": 37, "kgPedidos": 50348.93, "kgDespachados": 50198.93, "kgEntregados": 44468.23, "kgDevueltos": 1370, "pctDistrib": 88.58, "otif": 81.08, "motivos": [{"motivo": "No Pedido Parcial", "kg": 948, "pctPeso": 69.2}, {"motivo": "Sin Cargar Parcial", "kg": 422, "pctPeso": 30.8}]};
-var MONTH_DAILY = [{"fecha": "01/12", "pedidos": 9, "kgPedidos": 10616.0, "kgDespachados": 10616.0, "kgEntregados": 9246.0, "pctDistrib": 87.09, "otif": 77.78, "motivos": [{"motivo": "No Pedido Parcial", "kg": 948, "pctPeso": 69.2}, {"motivo": "Sin Cargar Parcial", "kg": 422, "pctPeso": 30.8}]}, {"fecha": "02/12", "pedidos": 4, "kgPedidos": 8459.0, "kgDespachados": 8459.0, "kgEntregados": 8459.0, "pctDistrib": 100.0, "otif": 100.0, "motivos": []}, {"fecha": "03/12", "pedidos": 5, "kgPedidos": 5160.1, "kgDespachados": 5010.1, "kgEntregados": 5010.1, "pctDistrib": 100.0, "otif": 60.0, "motivos": []}, {"fecha": "04/12", "pedidos": 7, "kgPedidos": 10973.68, "kgDespachados": 10973.68, "kgEntregados": 10973.68, "pctDistrib": 100.0, "otif": 100.0, "motivos": []}, {"fecha": "07/12", "pedidos": 9, "kgPedidos": 10779.45, "kgDespachados": 10779.45, "kgEntregados": 10779.45, "pctDistrib": 100.0, "otif": 100.0, "motivos": []}, {"fecha": "09/12", "pedidos": 3, "kgPedidos": 4360.7, "kgDespachados": 4360.7, "kgEntregados": 0.0, "pctDistrib": 0.0, "otif": 0.0, "motivos": []}];
+var MONTH_TOTALS = {"pedidos": 47, "kgPedidos": 56210.93, "kgDespachados": 55516.93, "kgEntregados": 48828.93, "kgDevueltos": 1370, "pctDistrib": 87.95, "otif": 70.21, "motivos": [{"motivo": "No Pedido Parcial", "kg": 948, "pctPeso": 69.2}, {"motivo": "Sin Cargar Parcial", "kg": 422, "pctPeso": 30.8}]};
+var MONTH_DAILY = [{"fecha": "01/12", "pedidos": 9, "kgPedidos": 10616.0, "kgDespachados": 10616.0, "kgEntregados": 9246.0, "pctDistrib": 87.09, "otif": 77.78, "motivos": [{"motivo": "No Pedido Parcial", "kg": 948, "pctPeso": 69.2}, {"motivo": "Sin Cargar Parcial", "kg": 422, "pctPeso": 30.8}]}, {"fecha": "02/12", "pedidos": 4, "kgPedidos": 8459.0, "kgDespachados": 8459.0, "kgEntregados": 8459.0, "pctDistrib": 100.0, "otif": 100.0, "motivos": []}, {"fecha": "03/12", "pedidos": 5, "kgPedidos": 5160.1, "kgDespachados": 5010.1, "kgEntregados": 5010.1, "pctDistrib": 100.0, "otif": 60.0, "motivos": []}, {"fecha": "04/12", "pedidos": 7, "kgPedidos": 10973.68, "kgDespachados": 10973.68, "kgEntregados": 10973.68, "pctDistrib": 100.0, "otif": 100.0, "motivos": []}, {"fecha": "07/12", "pedidos": 9, "kgPedidos": 10779.45, "kgDespachados": 10779.45, "kgEntregados": 10779.45, "pctDistrib": 100.0, "otif": 100.0, "motivos": []}, {"fecha": "09/12", "pedidos": 3, "kgPedidos": 4360.7, "kgDespachados": 4360.7, "kgEntregados": 4360.7, "pctDistrib": 100.0, "otif": 100.0, "motivos": []}, {"fecha": "10/12", "pedidos": 10, "kgPedidos": 5862.0, "kgDespachados": 5318.0, "kgEntregados": 0.0, "pctDistrib": 0.0, "otif": 0.0, "motivos": []}];
 /* Histórico de meses YA CERRADOS. Shape por entrada: {mes:"2026-09", mesLabel:"Septiembre 2026",
 totals:{...shape de MONTH_TOTALS...}, daily:[...shape de MONTH_DAILY...]} */
 var MONTHLY_HISTORY = [
